@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get Rough Draft: Fantasy Golf</title>
+<meta name="description" content="Season-long fantasy golf with your friends. Free on iPhone and Android.">
+<style>
+:root{--green:#15803d;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f8fafc;--card:#ffffff}
+@media (prefers-color-scheme:dark){:root{--green:#4ade80;--ink:#e2e8f0;--muted:#94a3b8;--line:#1e293b;--bg:#0b1220;--card:#111827}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--green);color:#fff;padding:20px 16px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+main{max-width:560px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;line-height:1.25;margin:8px 0 8px}
+p{color:var(--ink)} .meta{color:var(--muted);font-size:14px}
+.btn{display:block;text-align:center;padding:14px;border-radius:12px;margin:12px 0;font-weight:700;text-decoration:none;background:var(--green);color:#fff}
+@media (prefers-color-scheme:dark){.btn{color:#0b1220}}
+</style>
+</head>
+<body>
+<header><a href="./">Rough Draft</a></header>
+<main>
+<h1>Fantasy golf with your friends, all season long</h1>
+<p>Pick real golfers, make transfers between rounds and see who really knows their golf. Bigger tournaments count for more. Free, with no limit on leagues.</p>
+<a class="btn" id="ios" href="#">Download on the App Store</a>
+<a class="btn" id="android" href="#">Get it on Google Play</a>
+<p class="meta" id="note">Taking you to your app store&hellip;</p>
+</main>
+<script>
+// ---- Fill in once (see the marketing plan) ----
+var APP_STORE_ID = "6835558877";      // digits only, e.g. "6751234567" (App Store Connect > App Information > Apple ID)
+var APPLE_PROVIDER = "";    // App Store Connect provider token (App Analytics > Acquisition > Campaigns > Generate link). Optional.
+var PLAY_PACKAGE = "com.benlemon.roughdraft";
+// -----------------------------------------------
+// Usage: https://bprl1994-hub.github.io/roughdraft/get.html?src=reddit
+// src is the channel name (reddit, podcast-name, discord, instagram...). No cookies, no tracking on this page.
+(function(){
+  var q = new URLSearchParams(location.search);
+  var src = (q.get("src") || "website").replace(/[^a-z0-9_-]/gi, "").slice(0, 40) || "website";
+  var ios = APP_STORE_ID
+    ? "https://apps.apple.com/app/id" + APP_STORE_ID + "?mt=8&ct=" + encodeURIComponent(src) + (APPLE_PROVIDER ? "&pt=" + encodeURIComponent(APPLE_PROVIDER) : "")
+    : "https://apps.apple.com/search?term=" + encodeURIComponent("Rough Draft Fantasy Golf");
+  var android = "https://play.google.com/store/apps/details?id=" + PLAY_PACKAGE +
+    "&referrer=" + encodeURIComponent("utm_source=" + src + "&utm_medium=referral&utm_campaign=jan_test");
+  document.getElementById("ios").href = ios;
+  document.getElementById("android").href = android;
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
+  var isAndroid = /Android/i.test(ua);
+  if (isIOS) location.replace(ios);
+  else if (isAndroid) location.replace(android);
+  else document.getElementById("note").textContent = "Open this page on your phone, or pick your store above.";
+})();
+</script>
+</body>
+</html>
